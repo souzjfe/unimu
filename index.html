@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unicórnio Caça-Pastel</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="pill" id="score">🥟 <span id="count">0</span>/<span id="total">0</span></div>
+    <div class="pill" id="timer">00:00</div>
+    <div class="pill" id="energy">🪽 <div id="energy-bar"><div id="energy-fill"></div></div></div>
+  </div>
+
+  <button id="mute" class="pill" title="Som (M)">🔊</button>
+
+  <div id="compass" class="hidden">
+    <div id="arrow"></div>
+    <div id="dist">--</div>
+    <small>pastel mais perto</small>
+  </div>
+
+  <div id="toast"></div>
+
+  <div id="help" class="hidden">
+    WASD / setas: andar · Shift: correr · Espaço: pular (segure para voar) · Arraste o mouse ou Q/E: girar a câmera · Roda: zoom · P/Esc: pausa · M: som<br>
+    🎮 Analógico esq.: andar · Analógico dir. ou LB/RB: câmera · A: pular (segure para voar) · X ou RT: correr · Start: pausa
+  </div>
+
+  <div id="menu" class="screen">
+    <div class="card">
+      <h1>🦄 Unicórnio Caça-Pastel</h1>
+      <p>Os pastéis se espalharam pelo campo! Ajude o unicórnio a encontrar todos eles.</p>
+      <p>Segure <b>Espaço</b> para voar por alguns segundos. As asas cansam e recarregam no chão. Tem pastel no alto das torres e até flutuando no céu.</p>
+      <p>O mapa muda a cada partida!</p>
+      <button id="play">Jogar</button>
+      <p id="loading" class="keys">Carregando o campo…</p>
+      <p class="keys">🎮 Com controle: pressione A para jogar</p>
+      <p class="keys">WASD / setas · Shift corre · Espaço pula, segure para voar · arraste o mouse para girar</p>
+      <p class="credits">Modelo do unicórnio: <a href="https://sketchfab.com/3d-models/just-a-unicorn-8d0ae2d4b1ac4d1f8ab2adcdcc01cc8f" target="_blank" rel="noopener">“Just a Unicorn!”</a> por nottodayrender, licença <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> (asas adicionadas)</p>
+    </div>
+  </div>
+
+  <div id="pause" class="screen hidden">
+    <div class="card">
+      <h1>⏸️ Pausa</h1>
+      <p>O unicórnio está esperando.</p>
+      <button id="resume">Continuar</button>
+      <p class="keys">P, Esc ou 🎮 Start/A para voltar</p>
+    </div>
+  </div>
+
+  <div id="nogpu" class="screen hidden">
+    <div class="card">
+      <h1>😢 Ops!</h1>
+      <p>Este navegador não conseguiu ligar o WebGPU, que o jogo precisa para desenhar o campo.</p>
+      <p>Tente a versão mais recente do Chrome, Edge, Safari ou Firefox.</p>
+    </div>
+  </div>
+
+  <div id="win" class="screen hidden">
+    <div class="card">
+      <h1>🥟 Todos os pastéis!</h1>
+      <p>O unicórnio achou tudo em <b id="final-time">00:00</b>.</p>
+      <p id="best"></p>
+      <button id="again">Jogar de novo</button>
+      <p class="keys">🎮 ou aperte A</p>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
